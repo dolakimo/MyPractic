@@ -306,54 +306,217 @@ margin: -5px;
     color: #000000;
 }
 /*соцсети*/
-.social-icons{
-    width: 1720px;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    margin-top: 40px;
+body.soc-body{
+    margin: 0;
+    padding: 0;
+    min-width: 1920px;
 }
-.social-icon{
-    width: 200px;
-    height: 200px;
+.soc-page{
+    width: 1920px;
+    height: 1800px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    background-color: #FDF9EE;
+}
+.soc-menu{
+    position: absolute;
+    left: 100px;
+    top: 25px;
+    width: 1720px;
+    height: 100px;
     background-color: #100201;
-    border-radius: 100px;
+}
+.soc-logo{
+    position: absolute;
+    left: 100px;
+    top: 35px;
+    width: 222px;
+    height: 100px;
+    z-index: 2;
+}
+.soc-logo img{
+    width: 222px;
+    height: 100px;
+    object-fit: contain;
+}
+.soc-home{
+    position: absolute;
+    left: 863px;
+    top: 61px;
+    width: 194px;
+    height: 29px;
+    font-family: widock;
+    font-size: 32px;
+    color: #ffffff;
+    text-decoration: none;
+    text-align: center;
+    z-index: 2;
+}
+.soc-arrow{
+    position: absolute;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 2;
+}
+.soc-arrow-1{
+    left: 1440.73px;
+    top: 174.5px;
+    width: 366.6px;
+    height: 241px;
+}
+.soc-arrow-2{
+    left: 143.3px;
+    top: 344.89px;
+    width: 174.2px;
+    height: 178.11px;
+}
+.soc-arrow-3{
+    left: 975.82px;
+    top: 212.11px;
+    width: 168.95px;
+    height: 136.35px;
+    transform: matrix(0.9659, 0.2588, -0.2588, 0.9659, 0, 0);
+    transform-origin: 0 0;
+}
+.soc-label{
+    position: absolute;
+    margin: 0;
+    color: #000000;
+    z-index: 2;
+}
+.soc-label-1{
+    left: 1510px;
+    top: 162px;
+    width: 310px;
+    height: 29px;
+    font-family: widock;
+    font-size: 32px;
+}
+.soc-label-2{
+    left: 253px;
+    top: 523px;
+    width: 268px;
+    height: 53px;
+    font-family: belarus;
+    font-size: 48px;
+}
+.soc-label-3{
+    left: 764px;
+    top: 246px;
+    width: 162px;
+    height: 58px;
+    font-family: undertale;
+    font-size: 48px;
+}
+.soc-label-4{
+    left: 1148px;
+    top: 483px;
+    width: 197px;
+    height: 52px;
+    font-family: neue;
+    font-size: 48px;
+}
+.soc-label-5{
+    left: 1457px;
+    top: 388px;
+    width: 234px;
+    height: 35px;
+    font-family: neue;
+    font-size: 32px;
+}
+.soc-icon{
+    position: absolute;
+    background-color: #000000;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
+    z-index: 3;
 }
-.social-icon svg{
-    width: 100px;
-    height: 100px;
+.soc-icon svg{
+    fill: #FDF9EE;
 }
-.social-heading{
-    font-family: belarus;
-    font-size: 48px;
-    color: #000000;
-    margin-top: 60px;
+.soc-icon-1{
+    left: 335px;
+    top: 243px;
+    width: 200px;
+    height: 200px;
 }
-.social-photos{
-    display: flex;
-    flex-direction: row;
-    gap: 20px;
-    margin-top: 20px;
+.soc-icon-1 svg{
+    width: 112px;
+    height: 65px;
 }
-.social-photos img{
-    width: 693px;
-    height: 798px;
+.soc-icon-2{
+    left: 814px;
+    top: 486px;
+    width: 175px;
+    height: 175px;
+}
+.soc-icon-2 svg{
+    width: 69.6px;
+    height: 58px;
+}
+.soc-icon-3{
+    left: 1178px;
+    top: 528px;
+    width: 145px;
+    height: 145px;
+}
+.soc-icon-3 svg{
+    width: 98px;
+    height: 71.4px;
+}
+.soc-icon-4{
+    left: 1522px;
+    top: 453px;
+    width: 125px;
+    height: 125px;
+}
+.soc-icon-4 svg{
+    width: 70px;
+    height: 70px;
+}
+.soc-photo{
+    position: absolute;
     object-fit: cover;
     border-radius: 10px;
+    transform-origin: 0 0;
+    z-index: 1;
+}
+.soc-photo-left{
+    left: 703px;
+    top: 346px;
+    width: 696px;
+    height: 928px;
+    transform: matrix(-0.7071, 0.7071, 0.7071, 0.7071, 0, 0);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+    filter: blur(0.3px) contrast(1.08) saturate(0.95);
+}
+.soc-photo-right{
+    left: 1286px;
+    top: 836px;
+    width: 693px;
+    height: 798px;
+    transform: matrix(0.866, -0.5, 0.5, 0.866, 0, 0);
+    box-shadow: 7px 89px 96px rgba(0, 0, 0, 0.73);
 }
 .social-posts-text{
-    width: 1406px;
-    margin-top: 40px;
+    position: absolute;
+    left: 100px;
+    top: 1520px;
+    width: 560px;
     font-family: neue;
     font-size: 24px;
+    z-index: 2;
 }
 .social-post h2{
     font-family: widock;
-    font-size: 40px;
+    font-size: 32px;
     margin-bottom: 0;
+}
+.social-post p{
+    margin-top: 5px;
 }
 /*страница сериала*/
 .title-main{

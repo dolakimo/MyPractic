@@ -126,7 +126,6 @@ function renderSocialPosts(): void {
 
   place.innerHTML = cards.filter((card) => card.type === "social").map((card) => `
     <div class="social-post">
-      <img src="${safe(card.image)}" alt="${safe(card.title)}">
       <h2>${safe(card.title)}</h2>
       <p>${safe(card.description)}</p>
     </div>
