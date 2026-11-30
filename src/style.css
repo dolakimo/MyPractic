@@ -306,14 +306,16 @@ margin: -5px;
     color: #000000;
 }
 /*соцсети*/
-body.soc-body{
+html.soc-html, body.soc-body{
     margin: 0;
     padding: 0;
-    min-width: 1920px;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
 }
 .soc-page{
     width: 1920px;
-    height: 1800px;
+    height: 1080px;
     margin: 0 auto;
     position: relative;
     overflow: hidden;
@@ -489,17 +491,18 @@ body.soc-body{
     top: 346px;
     width: 696px;
     height: 928px;
-    transform: matrix(-0.7071, 0.7071, 0.7071, 0.7071, 0, 0);
+    transform: matrix(-0.7071, 0.7071, 0.7071, 0.7071, 0, 0) scale(0.85);
     box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
-    filter: blur(0.3px) contrast(1.08) saturate(0.95);
+    filter: blur(6px) contrast(1.08) saturate(0.95);
 }
 .soc-photo-right{
     left: 1286px;
     top: 836px;
     width: 693px;
     height: 798px;
-    transform: matrix(0.866, -0.5, 0.5, 0.866, 0, 0);
+    transform: matrix(0.866, -0.5, 0.5, 0.866, 0, 0) scale(0.85);
     box-shadow: 7px 89px 96px rgba(0, 0, 0, 0.73);
+    filter: blur(2px);
 }
 .social-posts-text{
     position: absolute;
