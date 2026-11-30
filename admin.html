@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/src/style.css">
+    <title>Document</title>
+</head>
+<body class="live">
+    <header class="page-head">
+        <a href="index.html"><img src="/src/assets/logoOFF.png" alt="2X2" class="page-logo"></a>
+        <div class="menu-black">
+            <a href="index.html"><button class="menu-button">главная</button></a>
+            <a href="serial.html"><button class="menu-button">сериалы</button></a>
+            <a href="news.html"><button class="menu-button">новости</button></a>
+            <a href="soc.html"><button class="menu-button">соц сети</button></a>
+        </div>
+    </header>
+    <form id="login-form" class="admin-form">
+        <input id="admin-password" type="password" placeholder="пароль" required>
+        <div class="admin-hint">пароль: 2x2admin</div>
+        <button type="submit">ВОЙТИ</button>
+        <div id="login-error" class="admin-error"></div>
+    </form>
+    <div id="admin-content" hidden>
+        <form id="add-form" class="admin-form">
+            <input id="card-title" type="text" placeholder="название" required>
+            <input id="card-image" type="text" placeholder="ссылка на картинку, например /cards/samurai.png" required>
+            <textarea id="card-description" placeholder="описание"></textarea>
+            <select id="card-type">
+                <option value="serial">сериал</option>
+                <option value="news">новость</option>
+                <option value="social">пост для соцсетей</option>
+            </select>
+            <select id="card-category">
+                <option value="аниме">аниме</option>
+                <option value="мультики">мультики</option>
+                <option value="фильмы">фильмы</option>
+                <option value="сериалы">сериалы</option>
+                <option value="новости">новости</option>
+                <option value="соц сети">соц сети</option>
+            </select>
+            <button type="submit">ДОБАВИТЬ</button>
+        </form>
+        <div id="admin-list" class="admin-list"></div>
+        <button id="admin-logout" class="admin-logout">ВЫЙТИ</button>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

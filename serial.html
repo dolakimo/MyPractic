@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/src/style.css">
+    <title>Document</title>
+</head>
+<body class="live">
+    <header class="page-head">
+        <a href="index.html"><img src="/src/assets/logoOFF.png" alt="2X2" class="page-logo"></a>
+        <div class="menu-black">
+            <a href="index.html"><button class="menu-button">главная</button></a>
+            <a href="serial.html"><button class="menu-button">сериалы</button></a>
+            <a href="news.html"><button class="menu-button">новости</button></a>
+            <a href="soc.html"><button class="menu-button">соц сети</button></a>
+        </div>
+        <div class="category-row">
+            <a href="serial.html"><button class="txtserial category-button active" data-category="аниме">аниме</button></a>
+            <a href="serial.html"><button class="txtserial category-button" data-category="мультики">мультики</button></a>
+            <a href="serial.html"><button class="txtserial category-button" data-category="фильмы">фильмы</button></a>
+            <a href="serial.html"><button class="txtserial category-button" data-category="сериалы">сериалы</button></a>
+        </div>
+    </header>
+    <div id="serials-cards" class="card-grid"></div>
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
