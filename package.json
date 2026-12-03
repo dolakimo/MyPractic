@@ -8,7 +8,7 @@
     "api": "node server.mjs",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "start": "node server.mjs"
+    "start": "vite"
   },
   "devDependencies": {
     "typescript": "~7.0.2",

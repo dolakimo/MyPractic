@@ -5,13 +5,11 @@ import { fileURLToPath } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 import { randomUUID } from "node:crypto";
 
-// папка проекта, чтобы пути работали откуда бы ни запустить скрипт
 const folder = path.dirname(fileURLToPath(import.meta.url));
 const dbFile = path.join(folder, "data", "cards.sqlite");
 const port = 3001;
 
-// пароль для админки: поменяй здесь или задай ADMIN_PASSWORD при запуске
-// русская х вместо латинской x тоже подойдёт, пробелы и регистр не важны
+
 function passwordText(value) {
   return String(value ?? "")
     .trim()
@@ -31,7 +29,7 @@ const tokens = new Set();
 fs.mkdirSync(path.dirname(dbFile), { recursive: true });
 const db = new DatabaseSync(dbFile);
 
-// таблица с карточками сериалов, новостей и постов
+
 db.exec(`
     CREATE TABLE IF NOT EXISTS cards (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -43,7 +41,7 @@ db.exec(`
     )
 `);
 
-// если база была создана раньше без категории — добавляем колонку
+
 const columns = db.prepare("PRAGMA table_info(cards)").all();
 if (!columns.some((column) => column.name === "category")) {
     db.exec("ALTER TABLE cards ADD COLUMN category TEXT NOT NULL DEFAULT 'сериалы'");
@@ -58,7 +56,7 @@ if (!columns.some((column) => column.name === "category")) {
     oldCategory.run("соц сети", "бэкстейдж");
 }
 
-// если база пустая — кладём карточки из макета
+
 const first = db.prepare("SELECT COUNT(*) AS n FROM cards").get();
 if (first.n === 0) {
     const seed = [
@@ -184,7 +182,6 @@ const server = http.createServer(async (req, res) => {
         return;
     }
 
-    // админка читает и меняет таблицу cards в cards.sqlite
     if (url.pathname === "/api/items") {
         if (req.method === "GET") {
             send(res, 200, getItems(), "application/json; charset=utf-8");
@@ -216,7 +213,6 @@ const server = http.createServer(async (req, res) => {
         }
     }
 
-    // если сборка уже есть, раздаём её, иначе раздаём файлы проекта
     const dist = path.join(folder, "dist");
     const staticFolder = fs.existsSync(path.join(dist, "index.html")) ? dist : folder;
     let file = path.join(staticFolder, decodeURIComponent(url.pathname));

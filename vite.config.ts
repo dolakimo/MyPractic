@@ -7,6 +7,7 @@ const folder = path.dirname(fileURLToPath(import.meta.url));
 // в разработке vite сам открывает страницы, а запросы /api уходят на server.mjs
 export default defineConfig({
   server: {
+    open: true,
     proxy: {
       "/api": "http://localhost:3001"
     }

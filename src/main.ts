@@ -1,5 +1,4 @@
-// Ссылка уже преобразована в формат для встраивания (embed)
-// oid=-48864 (группа), id=456249172 (ID видео), hd=2 (максимальное качество), autoplay=1 (автозапуск)
+
 const STREAM_EMBED_URL = "https://rutube.ru/video/392b4686b770bae2da6bf5ac4574add5/?r=wd";
 
 const container = document.getElementById("player-container") as HTMLDivElement | null;
@@ -17,7 +16,6 @@ function renderPlayer(): void {
   `;
 }
 
-// карточки приходят с сервера (SQLite), но если сервер не запущен — остаются эти
 type Card = {
   id: number;
   title: string;
@@ -38,10 +36,8 @@ let cards: Card[] = [
   { id: 8, title: "бэкстейдж", image: "/cards/soc-1.png", description: "Съёмки и жизнь телеканала за кадром.", type: "social", category: "соц сети" }
 ];
 
-// какая кнопка сейчас выбрана на странице сериалов
 let currentCategory = "аниме";
 
-// токен админки живёт до закрытия вкладки
 const adminTokenKey = "admin-token";
 let adminToken = sessionStorage.getItem(adminTokenKey) ?? "";
 
@@ -52,7 +48,6 @@ function authHeaders(): Record<string, string> {
   return { Authorization: `Bearer ${adminToken}` };
 }
 
-// чтобы кавычки из админки не ломали вёрстку
 function safe(text: string): string {
   return text
     .replace(/&/g, "&amp;")
@@ -183,7 +178,7 @@ async function checkAdmin(): Promise<void> {
       return;
     }
   } catch {
-    // сервер не запущен — просто показываем форму входа
+    console.error(500)
   }
   adminToken = "";
   sessionStorage.removeItem(adminTokenKey);
@@ -242,7 +237,8 @@ async function loadCards(): Promise<void> {
     const response = await fetch("/api/items");
     cards = await response.json() as Card[];
   } catch {
-    // если сервер не запущен, просто показываем карточки из этого файла
+    console.error(500);
+    
   }
   renderAll();
 }
@@ -320,7 +316,23 @@ if (logoutButton) {
   });
 }
 
-// Запускаем рендер сразу при загрузке скрипта
+function fitSocPage() {
+  const page = document.querySelector(".soc-page") as HTMLElement | null;
+  if (!page) {
+    return;
+  }
+  if (window.innerWidth <= 768) {
+    page.style.zoom = "1";
+    return;
+  }
+  const scaleW = window.innerWidth / 1920;
+  const scaleH = window.innerHeight / 1080;
+  const scale = Math.min(window.innerWidth / window.innerHeight >= 16 / 9 ? scaleH : scaleW, 1);
+  page.style.zoom = String(scale);
+}
+
+fitSocPage();
+window.addEventListener("resize", fitSocPage);
 renderPlayer();
 initCategories();
 loadCards();
